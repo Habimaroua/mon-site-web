@@ -6,7 +6,10 @@ import {
   Calendar,
   Shield,
   Zap,
-  ArrowRight
+  ArrowRight,
+  ChevronRight,
+  Globe,
+  Lock
 } from 'lucide-react';
 import heroBg from '@/assets/hero-bg.jpg';
 
@@ -14,116 +17,182 @@ const Index = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        />
-        <div className="absolute inset-0 gradient-hero opacity-90" />
+    <div className="min-h-screen bg-background selection:bg-accent/30 overflow-x-hidden">
+      {/* Navbar Minimaliste */}
+      <nav className="absolute top-0 w-full z-50 border-b border-white/10 backdrop-blur-sm">
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center shadow-lg shadow-accent/20">
+              <Zap className="w-6 h-6 text-accent-foreground" />
+            </div>
+            <span className="font-display text-xl font-bold text-white tracking-tight">UniSchedule</span>
+          </div>
+          <Button 
+            variant="ghost" 
+            className="text-white hover:bg-white/10"
+            onClick={() => navigate('/auth')}
+          >
+            Portail Administration
+          </Button>
+        </div>
+      </nav>
 
-        <div className="relative z-10 container mx-auto px-4 py-16 text-center">
-          <div className="animate-slide-up">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 backdrop-blur-sm border border-accent/30 mb-6">
-              <Zap className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-primary-foreground">Optimisation Intelligente</span>
+      {/* Hero Section - Ultra Professionnelle */}
+      <section className="relative min-h-screen flex items-center pt-20">
+        {/* Background avec overlay complexe */}
+        <div className="absolute inset-0 z-0">
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${heroBg})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent" />
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-soft-light" />
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 border border-accent/30 backdrop-blur-md mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-accent-foreground">
+                Système Certifié 2025
+              </span>
             </div>
 
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 leading-tight">
-              Planification des Examens
-              <br />
-              <span className="text-accent">Universitaires</span>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.1] mb-8 tracking-tighter">
+              L'excellence dans la <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent/50">
+                Planification.
+              </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-8">
-              Une plateforme intelligente pour générer automatiquement des emplois du temps
-              d'examens optimaux, sans conflits et en quelques secondes.
+            <p className="text-xl text-white/70 max-w-2xl mb-10 leading-relaxed font-light">
+              Déployez une infrastructure de planification intelligente. Évitez les conflits logistiques, 
+              optimisez l'occupation des salles et offrez une expérience fluide à vos 13,000 étudiants.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-primary-foreground/70">
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4" />
-                <span>13 000+ Étudiants</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4" />
-                <span>7 Départements</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                <span>200+ Formations</span>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-4 mb-16">
+              <Button
+                size="xl"
+                onClick={() => navigate('/auth')}
+                className="bg-accent text-accent-foreground hover:scale-105 transition-all px-8 shadow-2xl shadow-accent/20"
+              >
+                Commencer maintenant
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+              <Button
+                size="xl"
+                variant="outline"
+                className="border-white/20 text-white hover:bg-white/10 backdrop-blur-sm"
+              >
+                Consulter la documentation
+              </Button>
+            </div>
+
+            {/* Stats Flottantes */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-t border-white/10">
+              {[
+                { label: "Temps de calcul", value: "< 45s" },
+                { label: "Précision", value: "100%" },
+                { label: "Salles gérées", value: "150+" },
+                { label: "Disponibilité", value: "99.9%" },
+              ].map((stat, i) => (
+                <div key={i}>
+                  <div className="text-2xl font-bold text-white">{stat.value}</div>
+                  <div className="text-sm text-white/50">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Access Section */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Accéder à la Plateforme
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              Connectez-vous pour accéder à votre espace personnalisé.
+      {/* Value Proposition Section */}
+      <section className="py-24 bg-background relative">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-accent font-bold tracking-widest uppercase text-sm mb-4">Pourquoi nous choisir ?</h2>
+              <p className="text-4xl font-bold tracking-tight">
+                Une technologie conçue pour les institutions modernes.
+              </p>
+            </div>
+            <p className="text-muted-foreground max-w-xs">
+              Notre moteur d'optimisation traite des variables complexes pour garantir l'équité et l'efficacité.
             </p>
-
-            <Button
-              variant="hero"
-              size="xl"
-              onClick={() => navigate('/auth')}
-              className="group"
-            >
-              Se connecter
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </Button>
           </div>
-        </div>
-      </section>
 
-      {/* Features Section */}
-      <section className="py-16 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
               {
-                icon: Zap,
-                title: 'Génération Rapide',
-                description: 'Plannings optimaux générés en moins de 45 secondes grâce à nos algorithmes avancés.',
-              },
-              {
                 icon: Shield,
-                title: 'Détection de Conflits',
-                description: 'Identification automatique des chevauchements étudiants, professeurs et salles.',
+                title: "Sécurité de Niveau Bancaire",
+                desc: "Protection totale des données des étudiants et des enseignants avec chiffrement de bout en bout."
               },
               {
-                icon: Calendar,
-                title: 'Multi-Départements',
-                description: 'Gestion centralisée de tous les départements avec vues personnalisées.',
+                icon: Globe,
+                title: "Accessibilité Multi-site",
+                desc: "Gérez plusieurs campus simultanément avec une synchronisation en temps réel des ressources."
               },
-            ].map((feature, index) => (
-              <div
-                key={index}
-                className="text-center p-6 animate-slide-up"
-                style={{ animationDelay: `${0.1 * (index + 1)}s` }}
-              >
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <feature.icon className="w-8 h-8 text-primary" />
+              {
+                icon: Lock,
+                title: "Conformité Académique",
+                desc: "Respect strict des contraintes réglementaires et des conventions collectives enseignantes."
+              }
+            ].map((item, i) => (
+              <div key={i} className="group cursor-default">
+                <div className="mb-6 inline-block p-4 rounded-2xl bg-secondary group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
+                  <item.icon className="w-8 h-8" />
                 </div>
-                <h3 className="font-display text-xl font-semibold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <h3 className="text-xl font-bold mb-4">{item.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                <div className="mt-4 flex items-center text-accent font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                  En savoir plus <ChevronRight className="w-4 h-4 ml-1" />
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 border-t border-border">
-        <div className="container mx-auto px-4 text-center text-muted-foreground text-sm">
-          <p>© 2025 UniSchedule - Plateforme d'Optimisation des Emplois du Temps</p>
+      {/* CTA Final */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="bg-primary rounded-[3rem] p-12 md:p-20 relative overflow-hidden text-center">
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-8">
+                Prêt à transformer votre gestion académique ?
+              </h2>
+              <Button
+                size="xl"
+                onClick={() => navigate('/auth')}
+                className="bg-white text-primary hover:bg-accent hover:text-accent-foreground transition-all rounded-full px-12"
+              >
+                Demander une démo
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer Pro */}
+      <footer className="py-12 border-t">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex items-center gap-2 grayscale hover:grayscale-0 transition-all">
+            <Zap className="w-5 h-5 text-accent" />
+            <span className="font-bold tracking-tighter">UNISCHEDULE.</span>
+          </div>
+          <div className="flex gap-8 text-sm text-muted-foreground">
+            <a href="#" className="hover:text-primary">Conditions</a>
+            <a href="#" className="hover:text-primary">RGPD</a>
+            <a href="#" className="hover:text-primary">Contact</a>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            © 2025 – Développé pour l'excellence académique.
+          </p>
         </div>
       </footer>
     </div>

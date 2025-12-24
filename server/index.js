@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const db = require('./db');
 const path = require('path');
 const { generateTimetable } = require('./scheduler');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config();
 
 const app = express();
 app.use(cors());
@@ -15,7 +15,10 @@ app.get('/', (req, res) => {
     res.send('Serveur UniSchedule (BDA) opérationnel ! Les APIs sont sous /api');
 });
 
-const JWT_SECRET = process.env.JWT_SECRET || 'secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+    console.warn("⚠️ JWT_SECRET n'est pas défini. Utilisation d'une valeur par défaut non sécurisée.");
+}
 
 // AUTH MIDDLEWARE
 const authenticateToken = (req, res, next) => {
@@ -578,16 +581,20 @@ app.put('/api/profile/update', authenticateToken, async (req, res) => {
     }
 });
 
-const PORT = process.env.PORT || 5000;
-const server = app.listen(PORT, () => {
-    console.log(`Serveur BDA lancé sur le port ${PORT}`);
-});
+module.exports = app;
 
-server.on('error', (err) => {
-    if (err && err.code === 'EADDRINUSE') {
-        console.error(`Erreur: le port ${PORT} est déjà utilisé. Tuez le processus existant ou définissez une autre valeur pour PORT.`);
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+    const server = app.listen(PORT, () => {
+        console.log(`Serveur BDA lancé sur le port ${PORT}`);
+    });
+
+    server.on('error', (err) => {
+        if (err && err.code === 'EADDRINUSE') {
+            console.error(`Erreur: le port ${PORT} est déjà utilisé. Tuez le processus existant ou définissez une autre valeur pour PORT.`);
+            process.exit(1);
+        }
+        console.error('Server error:', err);
         process.exit(1);
-    }
-    console.error('Server error:', err);
-    process.exit(1);
-});
+    });
+}
